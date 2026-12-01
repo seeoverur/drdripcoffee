@@ -6,175 +6,284 @@
     <meta name="description" content="Dr. Drip Coffee - A blog by John from Charleston, SC about the science and art of the perfect drip coffee.">
     <title>Dr. Drip Coffee | The Art of the Pour</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <style>
-        /* Custom Styles for a 'Non-AI' Feel */
-        body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            color: #2c2c2c;
-            background-color: #f8f9fa;
+        /* Dr. Drip Coffee – warm editorial theme */
+        :root{
+          --espresso:#2b1d16;
+          --roast:#5a3a29;
+          --copper:#b5652b;
+          --cream:#f6f1ea;
+          --latte:#e9dccb;
+          --ink:#3a3330;
         }
-        .hero-section {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            padding: 100px 0;
-            margin-bottom: 3rem;
+        body{font-family:'Lato',Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:16px}
+        a{color:var(--copper)}
+        h1,h2,h3,h4,.serif{font-family:'Playfair Display',Georgia,serif}
+
+        /* Header */
+        .site-header{text-align:center;padding:38px 15px 26px}
+        .logo{text-decoration:none;color:var(--espresso);display:inline-block}
+        .logo .name{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:56px;line-height:1}
+        .logo .tag{display:block;margin-top:8px;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--copper);font-weight:700}
+
+        /* Nav */
+        .main-nav{background:#fff;border-top:1px solid var(--latte);border-bottom:1px solid var(--latte)}
+        .main-nav .navbar-nav{margin:0 auto}
+        .main-nav .nav-link{color:var(--espresso);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:18px 18px!important;border-bottom:3px solid transparent}
+        .main-nav .nav-link:hover,.main-nav .nav-link.active{color:var(--copper);border-bottom-color:var(--copper)}
+        .main-nav .dropdown-menu{border:1px solid var(--latte);border-radius:10px;box-shadow:0 10px 25px rgba(43,29,22,.12);padding:8px}
+        .main-nav .dropdown-item{font-size:14px;border-radius:6px;padding:8px 14px}
+        .main-nav .dropdown-item:hover{background:var(--cream);color:var(--copper)}
+        .nav-social a{color:var(--roast);margin-left:14px;font-size:16px}
+        .nav-social a:hover{color:var(--copper)}
+
+        /* Layout */
+        .content-area{padding:44px 0 60px}
+        .post-card{background:#fff;border-radius:14px;padding:40px 44px;box-shadow:0 4px 20px rgba(43,29,22,.06)}
+
+        /* Article header */
+        .cat-pill{display:inline-block;background:var(--copper);color:#fff;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:30px;text-decoration:none}
+        .entry-title{font-weight:700;font-size:40px;line-height:1.2;color:var(--espresso);margin:16px 0 12px}
+        .entry-meta{font-size:14px;color:#8a7d74;margin-bottom:26px}
+        .entry-meta strong{color:var(--roast)}
+        .featured-img{width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin-bottom:30px;background:var(--latte)}
+
+        /* Article body */
+        .entry-content p,.entry-content li{line-height:1.8}
+        .entry-content p{margin-bottom:1.25rem}
+        .entry-content h2{color:var(--espresso);font-size:25px;font-weight:700;margin:2.4rem 0 1rem}
+        .entry-content h2::after{content:"";display:block;width:44px;height:3px;background:var(--copper);margin-top:10px}
+        .entry-content a{font-weight:700;text-decoration:none;border-bottom:1px solid rgba(181,101,43,.35)}
+        .entry-content a:hover{border-bottom-color:var(--copper)}
+        .entry-content figure{margin:32px 0}
+        .entry-content figure img{width:100%;max-height:380px;object-fit:cover;border-radius:12px;background:var(--latte)}
+        .entry-content figcaption{font-size:13px;font-style:italic;color:#8a7d74;margin-top:8px;text-align:left}
+        .pullquote{font-family:'Playfair Display',Georgia,serif;font-size:21px;line-height:1.5;color:var(--roast);text-align:center;padding:26px 30px;margin:30px 0;border-top:1px solid var(--latte);border-bottom:1px solid var(--latte)}
+        .brew-table{font-size:15px;border-radius:10px;overflow:hidden}
+        .brew-table thead th{background:var(--latte);color:var(--espresso);font-weight:700;border-color:var(--latte)}
+        .brew-table td{border-color:#efe6da}
+
+        /* Related */
+        .keep-brewing{text-align:center;margin:50px 0 24px}
+        .keep-brewing h2{font-size:28px;color:var(--espresso);display:inline-block;padding:0 18px;background:var(--cream);position:relative;z-index:1}
+        .keep-brewing::before{content:"";display:block;height:1px;background:var(--latte);position:relative;top:22px}
+        .related-card{display:block;text-decoration:none;color:var(--espresso);background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(43,29,22,.06);height:100%;transition:transform .2s}
+        .related-card:hover{transform:translateY(-4px)}
+        .related-card img{width:100%;height:170px;object-fit:cover;background:var(--latte)}
+        .related-card .rc-body{padding:16px 18px 20px}
+        .related-card .rc-cat{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--copper);font-weight:700}
+        .related-card h3{font-size:19px;margin:6px 0 0;line-height:1.3}
+
+        /* Sidebar */
+        .side-card{background:#fff;border-radius:14px;padding:26px;margin-bottom:24px;box-shadow:0 4px 20px rgba(43,29,22,.06)}
+        .side-card h4{font-size:20px;color:var(--espresso);margin-bottom:14px}
+        .about-card{text-align:center}
+        .about-card img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--latte);margin-bottom:12px}
+        .guide-list{list-style:none;padding:0;margin:0;counter-reset:g}
+        .guide-list li{counter-increment:g;display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--latte)}
+        .guide-list li:last-child{border-bottom:0}
+        .guide-list li::before{content:counter(g,decimal-leading-zero);font-family:'Playfair Display',Georgia,serif;font-size:22px;color:var(--copper);line-height:1}
+        .guide-list a{color:var(--espresso);text-decoration:none;font-weight:700;font-size:15px}
+        .guide-list a:hover{color:var(--copper)}
+        .cafe-card{display:block;text-decoration:none;background:var(--espresso);color:var(--cream);border-radius:14px;padding:30px 26px;margin-bottom:24px;position:relative;overflow:hidden}
+        .cafe-card::after{content:"";position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:var(--copper);opacity:.35}
+        .cafe-card .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e0a370;font-weight:700}
+        .cafe-card .cafe-name{font-family:'Playfair Display',Georgia,serif;font-size:30px;color:#fff;margin:6px 0}
+        .cafe-card p{font-size:14px;margin:0 0 14px;position:relative;z-index:1}
+        .cafe-card .go{font-weight:700;font-size:14px;color:#e0a370;position:relative;z-index:1}
+        .newsletter-card{background:var(--latte)}
+        .newsletter-card input{border-radius:30px;border:0;padding:10px 18px}
+        .newsletter-card .btn{background:var(--copper);color:#fff;border-radius:30px;font-weight:700;padding:10px}
+        .newsletter-card .btn:hover{background:var(--roast)}
+
+        /* Footer */
+        .site-footer{background:var(--espresso);color:#cdbfb3;padding:54px 0 0;margin-top:20px}
+        .site-footer h5{color:#fff;font-size:18px;margin-bottom:16px}
+        .site-footer .f-logo{font-family:'Playfair Display',Georgia,serif;font-size:30px;color:#fff;font-weight:700}
+        .site-footer ul{list-style:none;padding:0}
+        .site-footer li{margin-bottom:8px}
+        .site-footer a{color:#cdbfb3;text-decoration:none}
+        .site-footer a:hover{color:#e0a370}
+        .footer-base{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding:18px 0;font-size:13px;text-align:center}
+
+        @media (max-width:991px){
+          .main-nav .nav-link{border-bottom:0}
+          .nav-social{padding:10px 0 16px}
         }
-        .blog-content {
-            font-size: 1.1rem;
-            line-height: 1.8;
-        }
-        .blog-content h2 {
-            margin-top: 2.5rem;
-            font-weight: 700;
-            color: #4a3b32; /* Coffee brown */
-        }
-        .sidebar-card {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
-        }
-        .author-img {
-            width: 100px;
-            height: 100px;
-            object-fit: cover;
-            border-radius: 50%;
-            margin-bottom: 15px;
-            border: 3px solid #dee2e6;
-        }
-        .accent-text {
-            border-left: 4px solid #d4a373;
-            padding-left: 15px;
-            font-style: italic;
-            color: #555;
-            margin: 20px 0;
-        }
-        footer {
-            background-color: #212529;
-            color: #adb5bd;
-            padding: 40px 0;
-            margin-top: 60px;
+        @media (max-width:575px){
+          .post-card{padding:26px 20px}
+          .entry-title{font-size:30px}
+          .logo .name{font-size:44px}
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <span class="name">Dr. Drip</span>
+            <span class="tag">Charleston Coffee Notes</span>
+        </a>
+    </header>
+
+    <nav class="navbar navbar-expand-lg main-nav">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">Dr. Drip Coffee</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler mx-auto my-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Brew Guides</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Gear Reviews</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Brew Guides</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="pour-over-guide.html">Pour-Over Guide</a></li>
+                            <li><a class="dropdown-item" href="grind-size-chart.html">Grind Size Chart</a></li>
+                            <li><a class="dropdown-item" href="cold-brew-guide.html">Cold Brew Guide</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="types.html">Coffee Types</a></li>
+                    <li class="nav-item"><a class="nav-link" href="charleston-coffee-shop.html">Charleston Coffee Shops</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                 </ul>
+                <div class="nav-social text-center">
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                </div>
             </div>
         </div>
     </nav>
 
-    <header class="hero-section text-center">
-        <div class="container">
-            <h1 class="display-3 fw-bold">Stop Drinking Bad Coffee.</h1>
-            <p class="lead mb-4">The chemistry, the grind, and the patience required for the perfect cup.</p>
-            <a href="#read-more" class="btn btn-outline-light btn-lg">Read the Logic</a>
-        </div>
-    </header>
+    <div class="container content-area">
+        <div class="row g-4">
+            <main class="col-lg-8">
+                <div class="post-card">
+                    <span class="cat-pill">Education</span>
+                    <h1 class="entry-title">Why Your Drip Coffee Tastes Bitter (And How to Fix It)</h1>
+                    <div class="entry-meta">By <strong>John</strong> &middot; Charleston, SC &middot; December 1, 2026</div>
+                    <img src="cofffee1.jpg" alt="Drip coffee brewing" class="featured-img">
+                    <article class="entry-content">
 
-    <div class="container" id="read-more">
-        <div class="row">
-            
-            <div class="col-lg-8 blog-content">
-                <span class="text-muted text-uppercase small">Local Brews / Education</span>
-                <h1 class="mb-4">Why Your Drip Coffee Tastes Bitter (And How to Fix It)</h1>
-                <p class="text-muted">By <strong>John</strong> | Charleston, SC</p>
-                <hr>
+                    <p>There is a specific humidity that hangs over Charleston in the morning. If you live here, you know it&mdash;that heavy, salt-air thickness that greets you the second you step onto your porch. In this climate, coffee isn't just a caffeine delivery system; it's a grounding ritual. It's the one thing I can control before the Lowcountry heat takes over.</p>
 
-                <p>There is a specific humidity that hangs over Charleston in the morning. If you live here, you know it—it’s that heavy, salt-air thickness that greets you the second you step onto your porch. In this climate, coffee isn't just a caffeine delivery system; it’s a grounding ritual. It’s the one thing I can control before the Lowcountry heat takes over.</p>
+                    <p>My name is John. I'm not a barista champion, and I don't own a roastery. I'm just a guy who got tired of spending $6 on a pour-over that tasted like battery acid. I started <strong>Dr. Drip Coffee</strong> to document my descent into the rabbit hole of extraction theory.</p>
 
-                <p>My name is John. I’m not a barista champion, and I don’t own a roastery. I’m just a guy who got tired of spending $6 on a pour-over that tasted like battery acid. I started <strong>Dr. Drip Coffee</strong> to document my descent into the rabbit hole of extraction theory. </p>
-                
-                <p>The truth is, most people treat drip coffee like a microwave meal: push a button and walk away. But if you want a cup that actually tastes like the "notes of blueberry and jasmine" promised on the bag, you have to respect the chemistry.</p>
+                    <p>The truth is, most people treat drip coffee like a microwave meal: push a button and walk away. But if you want a cup that actually tastes like the "notes of blueberry and jasmine" promised on the bag, you have to respect the chemistry.</p>
 
-                <h2>1. The Grind Consistency (The Burr Imperative)</h2>
-                <p>If you take nothing else away from this site, let it be this: <strong>Throw away your blade grinder.</strong> </p>
-                
-                <p>Blade grinders don't grind coffee; they shatter it. You end up with a mixture of fine dust and large boulders. When you pour hot water over that mess, the dust over-extracts instantly (creating bitterness), and the boulders under-extract (creating sourness). Your cup becomes a confused, muddy mix of both.</p>
-                
-                <p>To get clarity in the cup, you need a conical burr grinder. You want particles that are uniform in size so they all cook at the same rate. Think of it like baking cookies—you wouldn't put a golf-ball-sized dough chunk next to a dime-sized one and expect them to finish at the same time.</p>
+                    <h2>1. The Grind Consistency (The Burr Imperative)</h2>
+                    <p>If you take nothing else away from this site, let it be this: <strong>Throw away your blade grinder.</strong></p>
+                    <p>Blade grinders don't grind coffee; they shatter it. You end up with a mixture of fine dust and large boulders. When you pour hot water over that mess, the dust over-extracts instantly (creating bitterness), and the boulders under-extract (creating sourness). Your cup becomes a confused, muddy mix of both.</p>
+                    <p>To get clarity in the cup, you need a conical burr grinder. You want particles that are uniform in size so they all cook at the same rate. Think of it like baking cookies&mdash;you wouldn't put a golf-ball-sized dough chunk next to a dime-sized one and expect them to finish at the same time. My <a href="grind-size-chart.html">grind size chart</a> shows where to set that burr grinder for each brew method.</p>
 
-                <h2>2. Thermal Stability & The Bloom</h2>
-                <p>Most cheap automatic drip machines fail because they can’t keep the temperature stable. They cough out water at 185°F, then surge to 210°F. Coffee needs stability—ideally between 195°F and 205°F.</p>
+                    <h2>2. Thermal Stability &amp; The Bloom</h2>
+                    <p>Most cheap automatic drip machines fail because they can't keep the temperature stable. They cough out water at 185&deg;F, then surge to 210&deg;F. Coffee needs stability&mdash;ideally between 195&deg;F and 205&deg;F.</p>
+                    <div class="pullquote">"The Bloom is the coffee taking a breath. Fresh coffee releases CO2. If you don't let it gas off with a splash of water first, your water will channel around the grounds rather than through them."</div>
+                    <p>Whether you are using a V60, a Chemex, or a high-end Technivorm, you must watch the bloom. Wet the grounds just enough to dampen them, wait 30 to 45 seconds, and watch the bubbles rise. That is the flavor unlocking. The full routine is in my <a href="pour-over-guide.html">V60 and Chemex pour-over guide</a>.</p>
 
-                <div class="accent-text">
-                    "The Bloom is the coffee taking a breath. Fresh coffee releases CO2. If you don't let it gas off for 30 seconds with a splash of water, your water will channel around the grounds rather than through them."
-                </div>
+                    <figure>
+                        <img src="coffee3.jpg" alt="Coffee brewing setup">
+                        <figcaption>Stable water temperature and a proper bloom do more for flavor than an expensive machine.</figcaption>
+                    </figure>
 
-                <p>Whether you are using a V60, a Chemex, or a high-end Technivorm, you must watch the bloom. Wet the grounds just enough to dampen them, wait 45 seconds, and watch the bubbles rise. That is the flavor unlocking.</p>
+                    <h2>3. Water Chemistry</h2>
+                    <p>Coffee is 98.5% water. Here in Charleston, our tap water can be a bit heavy on chlorine or mineral content depending on where you are in the city. If your water tastes like a swimming pool, your coffee will too.</p>
+                    <p>You don't need distilled water (in fact, you need <em>some</em> magnesium to bond with flavor compounds), but you do need filtered water. A simple charcoal filter makes a massive difference. If you want to get geeky, we can talk about Third Wave Water packets later, but for now, just stop using water straight from the tap.</p>
 
-                <h2>3. Water Chemistry</h2>
-                <p>Coffee is 98.5% water. Here in Charleston, our tap water can be a bit heavy on chlorine or mineral content depending on where you are in the city. If your water tastes like a swimming pool, your coffee will too.</p>
-                
-                <p>You don't need distilled water (in fact, you need <em>some</em> magnesium to bond with flavor compounds), but you do need filtered water. A simple charcoal filter makes a massive difference. If you want to get geeky, we can talk about Third Wave Water packets later, but for now, just stop using water straight from the tap.</p>
-
-                <h2>4. The Golden Ratio</h2>
-                <p>Stop eyeballing it. "One scoop per cup" is a lie because roast densities vary. A scoop of light roast weighs more than a scoop of dark roast.</p>
-                
-                <p>Get a kitchen scale. The golden ratio is <strong>1:16</strong>. For every 1 gram of coffee, use 16 grams of water. </p>
-                <ul>
-                    <li><strong>30g Coffee</strong> = <strong>480g Water</strong> (Standard mug)</li>
-                    <li><strong>60g Coffee</strong> = <strong>1000g Water</strong> (Full pot)</li>
-                </ul>
-                <p>This ratio provides the perfect balance of strength and extraction yield. It’s not magic; it’s math.</p>
-
-                <p>Stick around. I'll be reviewing local roasters here in SC and breaking down more brewing methods soon.</p>
-
-            </div>
-
-            <div class="col-lg-4">
-                <div class="sidebar-card text-center">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="John from Charleston" class="author-img">
-                    <h4>Hey, I'm John.</h4>
-                    <p class="text-muted">Charleston, SC</p>
-                    <p class="small text-start">I'm a local coffee obsessive. I believe the best cup of coffee is the one you make yourself, provided you stop using blade grinders and tap water. My latest favorite coffee spot in Charleston is <a href="www.sweetpalmcoffee.com">Sweet Palm Coffee</a>.</p>
-                    <button class="btn btn-dark w-100 btn-sm">Follow the Brew</button>
-                </div>
-
-                <div class="sidebar-card">
-                    <h5>Latest Notes</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Why "Bold" is a marketing term, not a flavor</a></li>
-                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">The best roasters in the Holy City</a></li>
-                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Paper vs. Metal Filters: The oil debate</a></li>
-                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Understanding elevation and bean density</a></li>
+                    <h2>4. The Golden Ratio</h2>
+                    <p>Stop eyeballing it. "One scoop per cup" is a lie because roast densities vary. A scoop of light roast weighs more than a scoop of dark roast.</p>
+                    <p>Get a kitchen scale. The golden ratio is <strong>1:16</strong>. For every 1 gram of coffee, use 16 grams of water.</p>
+                    <ul>
+                        <li><strong>30g Coffee</strong> = <strong>480g Water</strong> (Standard mug)</li>
+                        <li><strong>62g Coffee</strong> = <strong>1000g Water</strong> (Full pot)</li>
                     </ul>
+                    <p>This ratio provides the perfect balance of strength and extraction yield. It's not magic; it's math. When summer hits and hot coffee sounds miserable, the same thinking applies to <a href="cold-brew-guide.html">cold brew</a>, just with a different ratio and a lot more time.</p>
+
+                    <p>Stick around. I'll be reviewing local roasters here in SC and breaking down more brewing methods soon.</p>
+
+                    </article>
                 </div>
 
-                <div class="sidebar-card bg-light border-0">
-                    <h5>Newsletter</h5>
-                    <p class="small">Get my weekly brew recipes and local bean finds.</p>
-                    <input type="email" class="form-control mb-2" placeholder="Email address...">
-                    <button class="btn btn-outline-dark w-100">Subscribe</button>
+                <div class="keep-brewing"><h2>Keep Brewing</h2></div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <a href="pour-over-guide.html" class="related-card">
+                            <img src="coffee2.jpg" alt="V60 and Chemex: A Pour-Over Guide That Actually Works">
+                            <div class="rc-body"><span class="rc-cat">Brew Guides</span><h3>V60 and Chemex: A Pour-Over Guide That Actually Works</h3></div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="grind-size-chart.html" class="related-card">
+                            <img src="coffee3.jpg" alt="Coffee Grind Size Chart for Every Brew Method">
+                            <div class="rc-body"><span class="rc-cat">Brew Guides</span><h3>Coffee Grind Size Chart for Every Brew Method</h3></div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="cold-brew-guide.html" class="related-card">
+                            <img src="coffee4.jpg" alt="Cold Brew at Home for Lowcountry Summers">
+                            <div class="rc-body"><span class="rc-cat">Brew Guides</span><h3>Cold Brew at Home for Lowcountry Summers</h3></div>
+                        </a>
+                    </div>
                 </div>
-            </div>
+            </main>
+
+            <aside class="col-lg-4">
+                <div class="side-card about-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="John from Charleston">
+                    <h4>Hey, I'm John.</h4>
+                    <p class="small mb-0">Charleston coffee obsessive. I believe the best cup is the one you make yourself, provided you stop using blade grinders and tap water.</p>
+                </div>
+
+                <div class="side-card">
+                    <h4>Brew Notes</h4>
+                    <ol class="guide-list"><li><a href="index.html">Why Your Drip Coffee Tastes Bitter (And How to Fix It)</a></li><li><a href="pour-over-guide.html">V60 and Chemex: A Pour-Over Guide That Actually Works</a></li><li><a href="grind-size-chart.html">Coffee Grind Size Chart for Every Brew Method</a></li><li><a href="cold-brew-guide.html">Cold Brew at Home for Lowcountry Summers</a></li></ol>
+                </div>
+
+                <a href="https://sweetpalmcafe.com" class="cafe-card">
+                    <div class="eyebrow">My local favorite</div>
+                    <div class="cafe-name">Sweet Palm Cafe</div>
+                    <p>Coffee, breakfast and lunch at 471 King St in downtown Charleston.</p>
+                    <span class="go">Visit sweetpalmcafe.com &rarr;</span>
+                </a>
+
+                <div class="side-card newsletter-card">
+                    <h4>The Weekly Pour</h4>
+                    <p class="small">Brew recipes and local bean finds, once a week.</p>
+                    <input type="email" class="form-control mb-2" placeholder="Email address...">
+                    <button class="btn w-100">Subscribe</button>
+                </div>
+            </aside>
         </div>
     </div>
 
-    <footer>
-        <div class="container text-center">
-            <div class="row">
-                <div class="col-md-12">
-                    <h5 class="text-white">Dr. Drip Coffee</h5>
-                    <p class="small">Brewing better coffee in the Lowcountry.</p>
-                    <p>&copy; 2025 Dr. Drip Coffee. All Rights Reserved.</p>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="f-logo">Dr. Drip</div>
+                    <p class="small mt-2">Brewing better coffee in the Lowcountry, one gram at a time.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h5>Brew Guides</h5>
+                    <ul>
+                        <li><a href="pour-over-guide.html">Pour-Over Guide</a></li>
+                        <li><a href="grind-size-chart.html">Grind Size Chart</a></li>
+                        <li><a href="cold-brew-guide.html">Cold Brew Guide</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h5>Around the Site</h5>
+                    <ul>
+                        <li><a href="charleston-coffee-shop.html">Charleston Coffee Shops</a></li>
+                        <li><a href="types.html">Coffee Types</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="terms.html">Terms</a></li>
+                    </ul>
                 </div>
             </div>
+            <div class="footer-base">&copy; 2026 Dr. Drip Coffee. All Rights Reserved.</div>
         </div>
     </footer>
 

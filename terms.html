@@ -3,52 +3,274 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Terms of use for Dr. Drip Coffee (drdripcoffee.com), a Charleston, SC coffee brewing blog: content disclaimer, intellectual property, affiliate disclosure and comment rules.">
     <title>Terms of Use | Dr. Drip Coffee</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #2c2c2c; background-color: #f8f9fa; }
-        .container-legal { max-width: 800px; background: white; padding: 50px; margin-top: 50px; margin-bottom: 50px; border-radius: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-        h2 { font-size: 1.5rem; margin-top: 2rem; font-weight: bold; }
-        p { font-size: 0.95rem; line-height: 1.6; color: #555; }
+        /* Dr. Drip Coffee – warm editorial theme */
+        :root{
+          --espresso:#2b1d16;
+          --roast:#5a3a29;
+          --copper:#b5652b;
+          --cream:#f6f1ea;
+          --latte:#e9dccb;
+          --ink:#3a3330;
+        }
+        body{font-family:'Lato',Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:16px}
+        a{color:var(--copper)}
+        h1,h2,h3,h4,.serif{font-family:'Playfair Display',Georgia,serif}
+
+        /* Header */
+        .site-header{text-align:center;padding:38px 15px 26px}
+        .logo{text-decoration:none;color:var(--espresso);display:inline-block}
+        .logo .name{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:56px;line-height:1}
+        .logo .tag{display:block;margin-top:8px;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--copper);font-weight:700}
+
+        /* Nav */
+        .main-nav{background:#fff;border-top:1px solid var(--latte);border-bottom:1px solid var(--latte)}
+        .main-nav .navbar-nav{margin:0 auto}
+        .main-nav .nav-link{color:var(--espresso);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:18px 18px!important;border-bottom:3px solid transparent}
+        .main-nav .nav-link:hover,.main-nav .nav-link.active{color:var(--copper);border-bottom-color:var(--copper)}
+        .main-nav .dropdown-menu{border:1px solid var(--latte);border-radius:10px;box-shadow:0 10px 25px rgba(43,29,22,.12);padding:8px}
+        .main-nav .dropdown-item{font-size:14px;border-radius:6px;padding:8px 14px}
+        .main-nav .dropdown-item:hover{background:var(--cream);color:var(--copper)}
+        .nav-social a{color:var(--roast);margin-left:14px;font-size:16px}
+        .nav-social a:hover{color:var(--copper)}
+
+        /* Layout */
+        .content-area{padding:44px 0 60px}
+        .post-card{background:#fff;border-radius:14px;padding:40px 44px;box-shadow:0 4px 20px rgba(43,29,22,.06)}
+
+        /* Article header */
+        .cat-pill{display:inline-block;background:var(--copper);color:#fff;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:30px;text-decoration:none}
+        .entry-title{font-weight:700;font-size:40px;line-height:1.2;color:var(--espresso);margin:16px 0 12px}
+        .entry-meta{font-size:14px;color:#8a7d74;margin-bottom:26px}
+        .entry-meta strong{color:var(--roast)}
+        .featured-img{width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin-bottom:30px;background:var(--latte)}
+
+        /* Article body */
+        .entry-content p,.entry-content li{line-height:1.8}
+        .entry-content p{margin-bottom:1.25rem}
+        .entry-content h2{color:var(--espresso);font-size:25px;font-weight:700;margin:2.4rem 0 1rem}
+        .entry-content h2::after{content:"";display:block;width:44px;height:3px;background:var(--copper);margin-top:10px}
+        .entry-content a{font-weight:700;text-decoration:none;border-bottom:1px solid rgba(181,101,43,.35)}
+        .entry-content a:hover{border-bottom-color:var(--copper)}
+        .entry-content figure{margin:32px 0}
+        .entry-content figure img{width:100%;max-height:380px;object-fit:cover;border-radius:12px;background:var(--latte)}
+        .entry-content figcaption{font-size:13px;font-style:italic;color:#8a7d74;margin-top:8px;text-align:left}
+        .pullquote{font-family:'Playfair Display',Georgia,serif;font-size:21px;line-height:1.5;color:var(--roast);text-align:center;padding:26px 30px;margin:30px 0;border-top:1px solid var(--latte);border-bottom:1px solid var(--latte)}
+        .brew-table{font-size:15px;border-radius:10px;overflow:hidden}
+        .brew-table thead th{background:var(--latte);color:var(--espresso);font-weight:700;border-color:var(--latte)}
+        .brew-table td{border-color:#efe6da}
+
+        /* Related */
+        .keep-brewing{text-align:center;margin:50px 0 24px}
+        .keep-brewing h2{font-size:28px;color:var(--espresso);display:inline-block;padding:0 18px;background:var(--cream);position:relative;z-index:1}
+        .keep-brewing::before{content:"";display:block;height:1px;background:var(--latte);position:relative;top:22px}
+        .related-card{display:block;text-decoration:none;color:var(--espresso);background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(43,29,22,.06);height:100%;transition:transform .2s}
+        .related-card:hover{transform:translateY(-4px)}
+        .related-card img{width:100%;height:170px;object-fit:cover;background:var(--latte)}
+        .related-card .rc-body{padding:16px 18px 20px}
+        .related-card .rc-cat{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--copper);font-weight:700}
+        .related-card h3{font-size:19px;margin:6px 0 0;line-height:1.3}
+
+        /* Sidebar */
+        .side-card{background:#fff;border-radius:14px;padding:26px;margin-bottom:24px;box-shadow:0 4px 20px rgba(43,29,22,.06)}
+        .side-card h4{font-size:20px;color:var(--espresso);margin-bottom:14px}
+        .about-card{text-align:center}
+        .about-card img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--latte);margin-bottom:12px}
+        .guide-list{list-style:none;padding:0;margin:0;counter-reset:g}
+        .guide-list li{counter-increment:g;display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--latte)}
+        .guide-list li:last-child{border-bottom:0}
+        .guide-list li::before{content:counter(g,decimal-leading-zero);font-family:'Playfair Display',Georgia,serif;font-size:22px;color:var(--copper);line-height:1}
+        .guide-list a{color:var(--espresso);text-decoration:none;font-weight:700;font-size:15px}
+        .guide-list a:hover{color:var(--copper)}
+        .cafe-card{display:block;text-decoration:none;background:var(--espresso);color:var(--cream);border-radius:14px;padding:30px 26px;margin-bottom:24px;position:relative;overflow:hidden}
+        .cafe-card::after{content:"";position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:var(--copper);opacity:.35}
+        .cafe-card .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e0a370;font-weight:700}
+        .cafe-card .cafe-name{font-family:'Playfair Display',Georgia,serif;font-size:30px;color:#fff;margin:6px 0}
+        .cafe-card p{font-size:14px;margin:0 0 14px;position:relative;z-index:1}
+        .cafe-card .go{font-weight:700;font-size:14px;color:#e0a370;position:relative;z-index:1}
+        .newsletter-card{background:var(--latte)}
+        .newsletter-card input{border-radius:30px;border:0;padding:10px 18px}
+        .newsletter-card .btn{background:var(--copper);color:#fff;border-radius:30px;font-weight:700;padding:10px}
+        .newsletter-card .btn:hover{background:var(--roast)}
+
+        /* Footer */
+        .site-footer{background:var(--espresso);color:#cdbfb3;padding:54px 0 0;margin-top:20px}
+        .site-footer h5{color:#fff;font-size:18px;margin-bottom:16px}
+        .site-footer .f-logo{font-family:'Playfair Display',Georgia,serif;font-size:30px;color:#fff;font-weight:700}
+        .site-footer ul{list-style:none;padding:0}
+        .site-footer li{margin-bottom:8px}
+        .site-footer a{color:#cdbfb3;text-decoration:none}
+        .site-footer a:hover{color:#e0a370}
+        .footer-base{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding:18px 0;font-size:13px;text-align:center}
+
+        @media (max-width:991px){
+          .main-nav .nav-link{border-bottom:0}
+          .nav-social{padding:10px 0 16px}
+        }
+        @media (max-width:575px){
+          .post-card{padding:26px 20px}
+          .entry-title{font-size:30px}
+          .logo .name{font-size:44px}
+        }
     </style>
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <span class="name">Dr. Drip</span>
+            <span class="tag">Charleston Coffee Notes</span>
+        </a>
+    </header>
+
+    <nav class="navbar navbar-expand-lg main-nav">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">Dr. Drip Coffee</a>
+            <button class="navbar-toggler mx-auto my-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Brew Guides</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="pour-over-guide.html">Pour-Over Guide</a></li>
+                            <li><a class="dropdown-item" href="grind-size-chart.html">Grind Size Chart</a></li>
+                            <li><a class="dropdown-item" href="cold-brew-guide.html">Cold Brew Guide</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="types.html">Coffee Types</a></li>
+                    <li class="nav-item"><a class="nav-link" href="charleston-coffee-shop.html">Charleston Coffee Shops</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                </ul>
+                <div class="nav-social text-center">
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                </div>
+            </div>
         </div>
     </nav>
 
-    <div class="container container-legal">
-        <h1 class="mb-4">Terms of Use</h1>
-        <p class="text-muted">Last Updated: October 2025</p>
-        <hr>
+    <div class="container content-area">
+        <div class="row g-4">
+            <main class="col-lg-8">
+                <div class="post-card">
+                    <span class="cat-pill">Legal</span>
+                    <h1 class="entry-title">Terms of Use</h1>
+                    <div class="entry-meta">Last Updated: October 2025</div>
 
-        <p>Welcome to Dr. Drip Coffee (drdripcoffee.com). By accessing this website, you agree to the following terms and conditions. If you do not agree, please put down the coffee mug and exit the site.</p>
+                    <article class="entry-content">
 
-        <h2>1. Content Disclaimer</h2>
-        <p>I am John, a coffee enthusiast from Charleston, SC. I am not a doctor, a medical professional, or a certified food scientist. The information provided on this blog is for educational and entertainment purposes only. While I strive for accuracy regarding brewing ratios and temperatures, I am not liable for any burnt tongues, spilled coffee, or caffeine jitters resulting from following my guides.</p>
+                    <p>Welcome to Dr. Drip Coffee (drdripcoffee.com). By accessing this website, you agree to the following terms and conditions. If you do not agree, please put down the coffee mug and exit the site.</p>
 
-        <h2>2. Intellectual Property</h2>
-        <p>All content, including text, recipes, and original photography, is the property of Dr. Drip Coffee unless otherwise stated. You may not republish, sell, or distribute my content without written permission. You are welcome to share links to my articles on social media.</p>
+                    <h2>1. Content Disclaimer</h2>
+                    <p>I am John, a coffee enthusiast from Charleston, SC. I am not a doctor, a medical professional, or a certified food scientist. The information provided on this blog is for educational and entertainment purposes only. While I strive for accuracy regarding brewing ratios and temperatures, I am not liable for any burnt tongues, spilled coffee, or caffeine jitters resulting from following my guides.</p>
 
-        <h2>3. Affiliate Disclosure</h2>
-        <p>Dr. Drip Coffee may participate in affiliate marketing programs. This means I may earn a small commission on purchases made through links to products (like grinders or kettles) at no extra cost to you. I only recommend gear I actually use or believe in.</p>
+                    <h2>2. Intellectual Property</h2>
+                    <p>All content, including text, recipes, and original photography, is the property of Dr. Drip Coffee unless otherwise stated. You may not republish, sell, or distribute my content without written permission. You are welcome to share links to my articles on social media.</p>
 
-        <h2>4. User Conduct</h2>
-        <p>If you leave comments on the blog, be respectful. I reserve the right to delete any comments that are abusive, spammy, or unrelated to the pursuit of good coffee. We are here to learn, not to argue about espresso machines.</p>
+                    <h2>3. Affiliate Disclosure</h2>
+                    <p>Dr. Drip Coffee may participate in affiliate marketing programs. This means I may earn a small commission on purchases made through links to products (like grinders or kettles) at no extra cost to you. I only recommend gear I actually use or believe in.</p>
 
-        <h2>5. Changes to Terms</h2>
-        <p>I reserve the right to modify these terms at any time. Any changes will be posted on this page.</p>
+                    <h2>4. User Conduct</h2>
+                    <p>If you leave comments on the blog, be respectful. I reserve the right to delete any comments that are abusive, spammy, or unrelated to the pursuit of good coffee. We are here to learn, not to argue about espresso machines.</p>
 
-        <h2>6. Contact</h2>
-        <p>If you have questions about these terms, you can contact me via the contact page on the main site.</p>
+                    <h2>5. Changes to Terms</h2>
+                    <p>I reserve the right to modify these terms at any time. Any changes will be posted on this page.</p>
+
+                    <h2>6. Contact</h2>
+                    <p>If you have questions about these terms, you can contact me via the contact page on the main site.</p>
+
+                    </article>
+                </div>
+
+                <div class="keep-brewing"><h2>Keep Brewing</h2></div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <a href="index.html" class="related-card">
+                            <img src="cofffee1.jpg" alt="Why Your Drip Coffee Tastes Bitter (And How to Fix It)">
+                            <div class="rc-body"><span class="rc-cat">Education</span><h3>Why Your Drip Coffee Tastes Bitter (And How to Fix It)</h3></div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="pour-over-guide.html" class="related-card">
+                            <img src="coffee2.jpg" alt="V60 and Chemex: A Pour-Over Guide That Actually Works">
+                            <div class="rc-body"><span class="rc-cat">Brew Guides</span><h3>V60 and Chemex: A Pour-Over Guide That Actually Works</h3></div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="grind-size-chart.html" class="related-card">
+                            <img src="coffee3.jpg" alt="Coffee Grind Size Chart for Every Brew Method">
+                            <div class="rc-body"><span class="rc-cat">Brew Guides</span><h3>Coffee Grind Size Chart for Every Brew Method</h3></div>
+                        </a>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="col-lg-4">
+                <div class="side-card about-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="John from Charleston">
+                    <h4>Hey, I'm John.</h4>
+                    <p class="small mb-0">Charleston coffee obsessive. I believe the best cup is the one you make yourself, provided you stop using blade grinders and tap water.</p>
+                </div>
+
+                <div class="side-card">
+                    <h4>Brew Notes</h4>
+                    <ol class="guide-list"><li><a href="index.html">Why Your Drip Coffee Tastes Bitter (And How to Fix It)</a></li><li><a href="pour-over-guide.html">V60 and Chemex: A Pour-Over Guide That Actually Works</a></li><li><a href="grind-size-chart.html">Coffee Grind Size Chart for Every Brew Method</a></li><li><a href="cold-brew-guide.html">Cold Brew at Home for Lowcountry Summers</a></li></ol>
+                </div>
+
+                <a href="https://sweetpalmcafe.com" class="cafe-card">
+                    <div class="eyebrow">My local favorite</div>
+                    <div class="cafe-name">Sweet Palm Cafe</div>
+                    <p>Coffee, breakfast and lunch at 471 King St in downtown Charleston.</p>
+                    <span class="go">Visit sweetpalmcafe.com &rarr;</span>
+                </a>
+
+                <div class="side-card newsletter-card">
+                    <h4>The Weekly Pour</h4>
+                    <p class="small">Brew recipes and local bean finds, once a week.</p>
+                    <input type="email" class="form-control mb-2" placeholder="Email address...">
+                    <button class="btn w-100">Subscribe</button>
+                </div>
+            </aside>
+        </div>
     </div>
 
-    <footer class="bg-dark text-white text-center py-4">
-        <p class="small mb-0">&copy; 2025 Dr. Drip Coffee.</p>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="f-logo">Dr. Drip</div>
+                    <p class="small mt-2">Brewing better coffee in the Lowcountry, one gram at a time.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h5>Brew Guides</h5>
+                    <ul>
+                        <li><a href="pour-over-guide.html">Pour-Over Guide</a></li>
+                        <li><a href="grind-size-chart.html">Grind Size Chart</a></li>
+                        <li><a href="cold-brew-guide.html">Cold Brew Guide</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h5>Around the Site</h5>
+                    <ul>
+                        <li><a href="charleston-coffee-shop.html">Charleston Coffee Shops</a></li>
+                        <li><a href="types.html">Coffee Types</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="terms.html">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-base">&copy; 2026 Dr. Drip Coffee. All Rights Reserved.</div>
+        </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
